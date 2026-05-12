@@ -1,0 +1,128 @@
+# 深度基本面分析策略
+# 基于8步分析框架的LLM驱动深度研究策略
+# 适用于中长线投资决策，不适用于短线交易
+
+name: "fundamental_analysis"
+description: "深度基本面分析策略 - 8步框架（宏观→产业链→评分→弹性→风险→估值→对标→跟踪）"
+category: "framework"
+
+# 策略信号
+signals:
+  entry:
+    conditions:
+      - "Step 3 质量评分 >= 70分"
+      - "Step 1 宏观定位不处于下行周期"
+      - "Step 5 风险等级为低或中"
+    description: "基本面质量达标且宏观环境支持"
+
+  exit:
+    conditions:
+      - "Step 5 止损信号触发（任意1条）"
+      - "Step 6 目标价已实现"
+      - "Step 8 评级调整为仅观察"
+    description: "止损触发或目标实现"
+
+  hold:
+    conditions:
+      - "Step 6 盈亏比仍 > 2:1"
+      - "Step 8 评级维持核心配置或择时参与"
+    description: "逻辑未破坏，继续持有"
+
+# 分析框架
+analysis:
+  steps:
+    - id: "step_0"
+      name: "任务锁定"
+      inputs: ["股票代码", "周期选择"]
+      outputs: ["标的确认", "周期定位", "风格预判"]
+      min_lines: 10
+
+    - id: "step_1"
+      name: "宏观与周期定位"
+      inputs: ["行业数据", "政策信息"]
+      outputs: ["经济周期定位", "核心矛盾"]
+      need_search: true
+      min_lines: 50
+
+    - id: "step_2"
+      name: "产业链深度拆解"
+      inputs: ["主营业务数据", "行业报告"]
+      outputs: ["产业链图谱", "趋势三要素", "价值链分布"]
+      need_search: true
+      min_lines: 100
+
+    - id: "step_3"
+      name: "公司筛选与质量评分"
+      inputs: ["财务数据", "股东结构"]
+      outputs: ["正面筛选", "负面排查", "质量评分"]
+      min_lines: 50
+
+    - id: "step_4"
+      name: "业绩弹性测算"
+      inputs: ["主营业务构成", "财务历史"]
+      outputs: ["弹性树", "敏感度公式", "情景分析"]
+      min_lines: 80
+
+    - id: "step_5"
+      name: "风险分析"
+      inputs: ["风险数据", "新闻舆情"]
+      outputs: ["风险清单", "止损信号"]
+      min_lines: 40
+
+    - id: "step_6"
+      name: "估值与买卖时机"
+      inputs: ["K线数据", "资金流向", "研报"]
+      outputs: ["估值方法", "目标价", "盈亏比"]
+      need_search: true
+      min_lines: 100
+
+    - id: "step_7"
+      name: "对标分析"
+      inputs: ["同业数据"]
+      outputs: ["对标表格", "增长引擎分析"]
+      need_search: true
+      min_lines: 60
+
+    - id: "step_8"
+      name: "跟踪计划与综合结论"
+      inputs: ["全部前置分析"]
+      outputs: ["跟踪锚点", "执行清单", "五维评分"]
+      min_lines: 50
+
+# 质量评分维度（共100分）
+quality_scoring:
+  dimensions:
+    - name: "基本面质量"
+      weight: 30
+      metrics: ["营收规模", "盈利能力", "财务健康度"]
+    - name: "产业匹配度"
+      weight: 20
+      metrics: ["业务契合度", "行业地位"]
+    - name: "业绩弹性"
+      weight: 20
+      metrics: ["价格敏感度", "产能弹性"]
+    - name: "估值与位置"
+      weight: 15
+      metrics: ["PE/PB百分位", "价格位置"]
+    - name: "资金与交易"
+      weight: 10
+      metrics: ["筹码结构", "资金流向"]
+    - name: "治理与风险"
+      weight: 5
+      metrics: ["治理评价", "风险暴露"]
+
+# 输出配置
+output:
+  format: "markdown"
+  min_total_lines: 540
+  sections:
+    - "基本信息（50行）"
+    - "Step 0: 任务锁定（10行）"
+    - "Step 1: 宏观与周期定位（50行）"
+    - "Step 2: 产业链深度拆解（100行）"
+    - "Step 3: 公司筛选与质量评分（50行）"
+    - "Step 4: 业绩弹性测算（80行）"
+    - "Step 5: 风险分析（40行）"
+    - "Step 6: 估值与买卖时机（100行）"
+    - "Step 7: 对标分析（60行）"
+    - "Step 8: 跟踪计划与综合结论（50行）"
